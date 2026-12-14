@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "repository": "Bowc92/Adapt2us-Deploy",
+  "productId": "deploy",
+  "scope": "historical-routing-only; preserve existing source and architecture",
+  "primaryRecords": [],
+  "relatedRecords": [
+    {
+      "id": "P004",
+      "name": "adap2us v0.6.6 action gateway checkpoint",
+      "role": "reference-only"
+    },
+    {
+      "id": "P017",
+      "name": "Engineering Control Center",
+      "role": "reference-only"
+    },
+    {
+      "id": "P018",
+      "name": "Goose and bridge integrations",
+      "role": "reference-only"
+    }
+  ],
+  "aliasGroups": [
+    {
+      "aliases": [
+        "The Unbreakable",
+        "Motor Cortex",
+        "Autonomic Cortex"
+      ],
+      "role": "integration-reference",
+      "note": "historical recovery architecture, no separate repo"
+    },
+    {
+      "aliases": [
+        "Super AI",
+        "Forge AI",
+        "Forge Nano",
+        "Forge Standard",
+        "Forge Pro",
+        "Forge Workstation",
+        "Model Mesh"
+      ],
+      "role": "integration-reference",
+      "note": "Forge AI spans independent components; tiers are targets"
+    },
+    {
+      "aliases": [
+        "Forge Bootstrap Builder",
+        "Bootstrap Builder",
+        "Autonomous Software Factory"
+      ],
+      "role": "integration-reference",
+      "note": "engineering workbench lineage, not a new commercial product"
+    },
+    {
+      "aliases": [
+        "OmniVal",
+        "OmniView",
+        "ACAOS",
+        "Adaptive Cognitive Asset Operating System",
+        "OmniVAL-OS",
+        "OmniVAL BuildKit",
+        "VELA Project Lab v0.1",
+        "VELA Forge"
+      ],
+      "role": "integration-reference",
+      "note": "owner confirmed OmniVal is VELA; module boundaries unverified"
+    },
+    {
+      "aliases": [
+        "Goose Engineering",
+        "Goose Engineering Relay",
+        "GooseConcordBridge",
+        "Engineering Control Center",
+        "Engineering Control App",
+        "Agent Operation Command Center",
+        "Agent Operations Center",
+        "Agent Bridge"
+      ],
+      "role": "integration-reference",
+      "note": "optional engineering adapters, not a mandatory dependency"
+    }
+  ],
+  "architecture": {
+    "path": "docs/history/CONSOLIDATED_ARCHITECTURE.md",
+    "baselineBlobSha": "b71bf7933f4bc2d86445b724c70c94d98451065a"
+  },
+  "rule": "Historical names are discovery keys, not separate products or proof of migrated code. Keep original branches, source, licenses and existing behavior. Do not change runtime or publish private archives based on this index."
+}
