@@ -1,0 +1,6 @@
+# Cortex / Deploy interface boundary
+Deploy owns engineering execution and release policy; Cortex owns executive decisions and business coordination. Independent Deploy clients use the same capability boundary. No dependency on Cortex runtime, memory or private source.
+
+Proposed contract v1: capability discovery, submit advisory plan request, get plan/status/evidence, request approved release, get rollback readiness. Each request carries a verified identity, authorized tenant/product membership, capability scope, opaque target identifier, immutable commit and idempotency key. Responses contain status, blockers, evidence/audit reference and version. No reusable credentials, arbitrary shell commands, raw tenant data or unverified production mappings in requests. Server resolves authoritative target configuration; client-supplied gates are not proof. Production actions require independently verified release approvals and current cost limits. Expose no execution endpoint until authentication, authorization, replay safety, isolation and release tests pass.
+
+ADAPT2US Workspace / OS can link to Deploy through a product descriptor and separately verified bundle entitlements. Standalone customers need only their own product entitlement. Shared identity does not grant cross-product data access.
