@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "policy": "Review exact upstream commit, license, lockfile, security and cost before adoption. No upstream code has been copied.",
+  "components": [
+    {
+      "repo": "cloudflare/mcp",
+      "use": "official API tool adapter",
+      "mode": "external-optional",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "cloudflare/workers-sdk",
+      "use": "Wrangler, Miniflare",
+      "mode": "toolchain-candidate"
+    },
+    {
+      "repo": "cloudflare/wrangler-action",
+      "use": "protected GitHub deployment pipeline",
+      "mode": "action-candidate"
+    },
+    {
+      "repo": "cloudflare/skills",
+      "use": "agent development guidance",
+      "mode": "reference"
+    },
+    {
+      "repo": "cloudflare/agents",
+      "use": "persistent deployment assistant",
+      "mode": "library-candidate",
+      "license": "MIT"
+    },
+    {
+      "repo": "cloudflare/workerd",
+      "use": "portable local Worker runtime",
+      "mode": "runtime-candidate",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "cloudflare/agents-starter",
+      "use": "agent UI example",
+      "mode": "reference"
+    },
+    {
+      "repo": "saasflare-dev/starter",
+      "use": "TanStack SaaS architecture",
+      "mode": "reference"
+    },
+    {
+      "repo": "micropreneur/starter",
+      "use": "billing and onboarding pattern",
+      "mode": "reference"
+    },
+    {
+      "repo": "brandhaug/b2b-saas-starter",
+      "use": "organization and monorepo pattern",
+      "mode": "reference"
+    },
+    {
+      "repo": "mimukit/saasaloy",
+      "use": "module scaffold pattern",
+      "mode": "reference"
+    },
+    {
+      "repo": "better-auth/better-auth",
+      "use": "product session adapter candidate",
+      "mode": "library-candidate",
+      "license": "MIT"
+    },
+    {
+      "repo": "honojs/hono",
+      "use": "Worker API routing",
+      "mode": "library-candidate",
+      "license": "MIT"
+    },
+    {
+      "repo": "cloudflare/cloudflare-os-starter",
+      "use": "workspace deployment reference",
+      "mode": "reference"
+    }
+  ]
+}
