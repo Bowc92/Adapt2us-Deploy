@@ -1,0 +1,4 @@
+# Source provenance and extraction
+Five generic files were extracted from the earlier ADAPT2US Deploy implementation: planner, inventory, two regression test modules and upstream candidate register. They are newly authored orchestration code, not copied upstream implementations. This repository is the intended canonical standalone Deploy source after extraction verification; older copies in Cortex and the private platform are retained compatibility snapshots until migration is tested. No production target map, private application source, tokens or customer data was transferred. Use a synthetic example target.
+
+MIT was proposed for the public core; license grant is pending owner confirmation. Review all rights and notices before licensing or contributions. Public repository visibility alone does not authorize reuse.
