@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "targets": [
+    {
+      "product": "example",
+      "host": "app.example.org",
+      "repository": "example-owner/example-app",
+      "branch": "main",
+      "root": ".",
+      "provider": null,
+      "project": null,
+      "owner": null
+    }
+  ]
+}
