@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-15",
+  "passed": 23,
+  "newTests": 6,
+  "failed": 0,
+  "scope": "Actual files and signatures; synthetic release bundle only",
+  "hashes": {
+    "review-files.mjs": "43344a69d3cf378e384fe431c42137ada758b758",
+    "review-files.test.mjs": "efce0a2dc7825c9ce36af2f947c6ca0ed47b7267"
+  },
+  "additionalSpendCents": 0
+}
