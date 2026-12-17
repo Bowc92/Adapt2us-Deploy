@@ -19,7 +19,10 @@ class CheckTests(unittest.TestCase):
             root=Path(d)/"repo";root.mkdir();(root/"tests").mkdir()
             (root/"tests/test_example.py").write_text("import unittest\nclass Test(unittest.TestCase):\n def test_ok(self): self.assertEqual(2+2,4)\n")
             def git(*args): return subprocess.check_output(["git",*args],cwd=root,text=True,stderr=subprocess.STDOUT).strip()
-            git("init");git("add",".");git("-c","user.name=Test","-c","user.email=test@example.invalid","commit","-m","fixture")
+            git("init")
+            # The isolated verifier does not inherit the host's line-ending policy.
+            git("config","--local","core.autocrlf","false")
+            git("add",".");git("-c","user.name=Test","-c","user.email=test@example.invalid","commit","-m","fixture")
             sha=git("rev-parse","HEAD")
             manifest={"repositories":[{"name":"fixture","checks":[{"cwd":".","argv":["python","-m","unittest","discover","-s","tests","-v"]}]}]}
             with self.assertRaises(PermissionError): execute(manifest,"fixture",root,sha,Path(d)/"no")
@@ -29,3 +32,7 @@ class CheckTests(unittest.TestCase):
             self.assertTrue(report["checks"][0]["sha256"])
             self.assertFalse(report["production_deployed"])
             self.assertEqual(json.loads((Path(d)/"reports/CHECK_REPORT.json").read_text()),report)
+            (root/"tests/test_example.py").write_text("# changed after review\n")
+            with self.assertRaisesRegex(ValueError,"Checkout must be clean"):
+                execute(manifest,"fixture",root,sha,Path(d)/"dirty",reviewed=True)
+            self.assertFalse((Path(d)/"dirty").exists())
