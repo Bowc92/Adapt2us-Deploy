@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-15",
+  "node": "22.16.0",
+  "command": "node --test release-gate.test.mjs",
+  "passed": 17,
+  "failed": 0,
+  "scope": "Synthetic attestations, actual Ed25519 cryptographic operations, no production artifact or keys",
+  "hashes": {
+    "release-gate.mjs": "b2664d86bca056c6efeb2e95c526fa6c0f6a66ff",
+    "release-gate.test.mjs": "85daaa009ccb308f2cebb4c95ca4539deb48cf7f"
+  },
+  "additionalSpendCents": 0,
+  "productionDeployed": false
+}
