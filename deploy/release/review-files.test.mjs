@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash,generateKeyPairSync,sign} from 'node:crypto';
-import {mkdtemp,mkdir,writeFile,rm,symlink} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,rm,symlink,rename} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {subjectDigest,signingBytes} from './release-gate.mjs';
@@ -22,6 +22,33 @@ async function fixture(t){
 test('checks actual artifact and evidence bytes',async t=>{const f=await fixture(t),r=await f.run();assert.equal(r.status,'ready_for_independent_review');assert.equal(r.artifactBytesVerified,true);assert.equal(r.evidenceBytesVerified,true);assert.equal(r.releaseAuthorized,false);});
 test('rejects replaced artifact despite valid signatures',async t=>{const f=await fixture(t);await writeFile(join(f.root,'artifact.bin'),'changed');assert.deepEqual((await f.run()).blockers,['artifact_digest_mismatch']);});
 test('rejects replaced evidence despite valid signatures',async t=>{const f=await fixture(t);await writeFile(join(f.root,'evidence','behavior.json'),'changed');assert.deepEqual((await f.run()).blockers,['evidence_digest_mismatch_behavior']);});
-test('missing evidence blocks review',async t=>{const f=await fixture(t);await rm(join(f.root,'evidence','rollback.json'));assert.equal((await f.run()).status,'blocked');});
-test('rejects symlink artifact',async t=>{const f=await fixture(t);await rm(join(f.root,'artifact.bin'));await symlink(join(f.root,'subject.json'),join(f.root,'artifact.bin'));assert.equal((await f.run()).status,'blocked');});
+test('missing evidence blocks review',async t=>{const f=await fixture(t);await rm(join(f.root,'evidence','rollback.json'));const r=await f.run();assert.equal(r.status,'blocked');assert.ok(!Object.hasOwn(r,'receipt'));});
+test('portable observation omits target, raw evidence and approval data',async t=>{
+  const f=await fixture(t);
+  for (const phase of ['stage','promote']) {
+    const r=await reviewFiles(f.root,f.policyPath,phase,now);
+    assert.match(r.subject,/^[a-f0-9]{64}$/);
+    assert.deepEqual(r.receipt,{format:'adapt2us.artifact-observation.v1',phase,subject:r.subject,
+      commit:'a'.repeat(40),artifact:hash('synthetic build artifact'),releaseAuthorized:false,executed:false});
+  }
+});
+test('rejects symlink artifact',async t=>{
+  const f=await fixture(t);
+  // Use identical content so the digest alone cannot cause the rejection.
+  await rename(join(f.root,'artifact.bin'),join(f.root,'original.bin'));
+  try {
+    await symlink(join(f.root,'original.bin'),join(f.root,'artifact.bin'));
+  } catch(e) {
+    if(process.platform==='win32' && e.code==='EPERM') return t.skip('File symlink permission unavailable');
+    throw e;
+  }
+  assert.equal((await f.run()).status,'blocked');
+});
+test('rejects redirected evidence directories even with all the correct bytes',async t=>{
+  const f=await fixture(t);
+  const real=join(f.root,'original'), path=join(f.root,'evidence');
+  await rename(path,real);
+  await symlink(real,path,process.platform==='win32'?'junction':'dir');
+  assert.deepEqual((await f.run()).blockers,['invalid_evidence_directory']);
+});
 test('no behavior attestation blocks even when file exists',async t=>{const f=await fixture(t);await writeFile(join(f.root,'attestations.json'),JSON.stringify(f.a.filter(a=>a.gate!=='behavior')));assert.deepEqual((await f.run()).blockers,['missing_behavior']);});

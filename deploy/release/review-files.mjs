@@ -32,17 +32,26 @@ async function load(path,max) {
 export async function reviewFiles(root,policyPath,phase,now) {
   const blocked=reason=>({status:'blocked',blockers:[reason],executed:false,releaseAuthorized:false});
   try {
+    const directory=await lstat(root);
+    if (!directory.isDirectory() || directory.isSymbolicLink()) return blocked('invalid_review_directory');
     const subject=await load(join(root,'subject.json'),8192);
     const attestations=await load(join(root,'attestations.json'),131072);
     const policy=await load(policyPath,131072);
     const result=assess(subject,attestations,policy,phase,now);
     if(result.status==='blocked')return result;
     if(await sha(join(root,'artifact.bin'),256*1024*1024)!==subject.artifact)return blocked('artifact_digest_mismatch');
+    const evidence=await lstat(join(root,'evidence'));
+    if (!evidence.isDirectory() || evidence.isSymbolicLink()) return blocked('invalid_evidence_directory');
     for(const a of attestations){
       if(!GATES.has(a.gate))return blocked('invalid_gate');
       if(await sha(join(root,'evidence',a.gate+'.json'),16*1024*1024)!==a.evidence)return blocked('evidence_digest_mismatch_'+a.gate);
     }
-    return {...result,artifactBytesVerified:true,evidenceBytesVerified:true};
+    // A portable observation for local supervision. Keep hosts, paths, keys, and raw evidence private.
+    const receipt = {
+      format:'adapt2us.artifact-observation.v1', phase, subject:result.subject,
+      commit:subject.commit, artifact:subject.artifact, releaseAuthorized:false, executed:false
+    };
+    return {...result,artifactBytesVerified:true,evidenceBytesVerified:true,receipt};
   }catch{return blocked('review_files_missing_or_invalid');}
 }
 
